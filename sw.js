@@ -1,9 +1,9 @@
 // Guarda el juego entero en el dispositivo. `vite.config.ts` rellena la versión y la lista de archivos.
 // Una versión nueva se descarga en segundo plano y toma el control; `src/update.ts` recarga cuando no molesta.
 const PREFIX = 'libreria-gloria-';
-const VERSION = "148aeac96aae";
+const VERSION = "215ef05a7d01";
 const CACHE = PREFIX + VERSION;
-const FILES = ["./alegreya-latin-500-italic-ff_-Z4Wn.woff2","./alegreya-latin-500-normal-BUskTZZP.woff2","./alegreya-latin-700-normal-C-Z_-r8Y.woff2","./icon-192.png","./icon-512.png","./index-BLkywZVM.js","./index-PhLktlnz.css","./","./jersey-15-latin-400-normal-aNWaXnCO.woff2","./manifest.webmanifest"];
+const FILES = ["./alegreya-latin-500-italic-ff_-Z4Wn.woff2","./alegreya-latin-500-normal-BUskTZZP.woff2","./alegreya-latin-700-normal-C-Z_-r8Y.woff2","./icon-192.png","./icon-512.png","./index-BH7_bMIq.js","./index-PhLktlnz.css","./","./jersey-15-latin-400-normal-aNWaXnCO.woff2","./manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
