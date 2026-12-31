@@ -1,11 +1,21 @@
 // Guarda el juego entero en el dispositivo. `vite.config.ts` rellena la versión y la lista de archivos.
-// Una versión nueva se descarga en segundo plano y entra al cerrar y volver a abrir, nunca a media partida.
+// Una versión nueva se descarga en segundo plano y toma el control; `src/update.ts` recarga cuando no molesta.
 const PREFIX = 'libreria-gloria-';
-const CACHE = PREFIX + "9b9572ce0f58";
-const FILES = ["./alegreya-latin-500-italic-ff_-Z4Wn.woff2","./alegreya-latin-500-normal-BUskTZZP.woff2","./alegreya-latin-700-normal-C-Z_-r8Y.woff2","./icon-192.png","./icon-512.png","./index-DtKD3rEO.css","./index-Zb3dl3Ba.js","./","./jersey-15-latin-400-normal-aNWaXnCO.woff2","./manifest.webmanifest"];
+const VERSION = "cfc2e75d0b42";
+const CACHE = PREFIX + VERSION;
+const FILES = ["./alegreya-latin-500-italic-ff_-Z4Wn.woff2","./alegreya-latin-500-normal-BUskTZZP.woff2","./alegreya-latin-700-normal-C-Z_-r8Y.woff2","./icon-192.png","./icon-512.png","./index-PhLktlnz.css","./index-gyWbM1cm.js","./","./jersey-15-latin-400-normal-aNWaXnCO.woff2","./manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    // Con la versión en la dirección, el servidor no puede responder con una copia antigua que tuviera guardada.
+    await Promise.all(FILES.map(async (f) => {
+      const r = await fetch(`${f}?v=${VERSION}`, { cache: 'reload' });
+      if (!r.ok) throw new Error(`${f}: ${r.status}`);
+      await c.put(f, r);
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (e) => {
